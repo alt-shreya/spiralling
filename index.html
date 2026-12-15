@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spiralling</title>
+<meta name="description" content="Plot where a worry really sits: how dangerous it feels vs how dangerous it is.">
+<meta name="theme-color" content="#f7f1e6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spiralling">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-tab="plot">
+
+<div id="demo-banner" class="demo-banner" hidden>Demo data. Nothing here is saved. <a href="./">Exit demo</a></div>
+
+<header class="top">
+  <img src="icons/icon-192.png" class="logo" alt="" width="40" height="40">
+  <div class="titles"><h1>Spiralling</h1></div>
+  <button id="btn-zones" class="icon-btn" aria-label="Zone guide">?</button>
+  <button id="btn-data" class="icon-btn" aria-label="Backup, install and data">&#8943;</button>
+</header>
+
+<main>
+  <div id="range" class="range" role="group" aria-label="Time range"></div>
+
+  <!-- PLOT -->
+  <section id="view-plot" class="view" aria-label="Threat matrix">
+    <div class="mapwrap">
+      <div class="ylabel"><span>low</span><b>Actual threat to safety</b><span>high</span></div>
+      <div class="mapbox">
+        <svg id="map" viewBox="0 0 100 100" role="img"
+             aria-label="Threat matrix. Horizontal axis is perceived threat, vertical axis is actual threat to safety. Tap to plot a thought."></svg>
+      </div>
+      <div class="xlabel"><span>low</span><b>Perceived threat</b><span>high</span></div>
+    </div>
+    <p id="readout" class="readout">Tap the map to plot a thought. Drag to fine-tune.</p>
+    <details class="legendbox">
+      <summary>Zone key</summary>
+      <div id="legend" class="legend"></div>
+    </details>
+  </section>
+
+  <!-- WHERE I LIVE -->
+  <section id="view-home" class="view" aria-label="Where I live"></section>
+
+  <!-- JOURNAL -->
+  <section id="view-journal" class="view" aria-label="Journal"></section>
+</main>
+
+<button id="fab" class="fab">+ Log an entry</button>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-tab="plot" class="tab active">
+    <span>Map</span>
+  </button>
+  <button data-tab="home" class="tab">
+    <span>Where I live</span>
+  </button>
+  <button data-tab="journal" class="tab">
+    <span>Journal</span>
+  </button>
+</nav>
+
+<div id="sheet-backdrop" class="backdrop" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" hidden>
+  <div id="sheet-body"></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
